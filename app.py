@@ -96,7 +96,9 @@ def render_mandelbrot():
         })
         
     except Exception as e:
-        return jsonify({'success': False, 'error': str(e)}), 500
+        # Log the error for debugging but don't expose stack traces to users
+        app.logger.error(f'Render error: {str(e)}', exc_info=True)
+        return jsonify({'success': False, 'error': 'An error occurred during rendering. Please try again.'}), 500
 
 
 @app.route('/api/animate', methods=['POST'])
@@ -136,7 +138,9 @@ def animate_mandelbrot():
         })
         
     except Exception as e:
-        return jsonify({'success': False, 'error': str(e)}), 500
+        # Log the error for debugging but don't expose stack traces to users
+        app.logger.error(f'Animation error: {str(e)}', exc_info=True)
+        return jsonify({'success': False, 'error': 'An error occurred during animation generation. Please try again.'}), 500
 
 
 @app.route('/api/download/<render_type>')
@@ -155,6 +159,8 @@ def health():
 
 def main():
     """Main entry point for the application"""
+    import os
+    
     print("=" * 60)
     print("3D/4D Mandelbrot Explorer - Web Interface")
     print("=" * 60)
@@ -163,7 +169,10 @@ def main():
     print("\nPress CTRL+C to stop the server")
     print("=" * 60)
     
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    # Use debug mode only in development, not in production
+    debug_mode = os.environ.get('FLASK_DEBUG', 'False').lower() == 'true'
+    
+    app.run(host='0.0.0.0', port=5000, debug=debug_mode)
 
 
 if __name__ == '__main__':
