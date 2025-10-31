@@ -1,0 +1,15 @@
+[project]
+name = "3d-mandelbrot-explorer"
+version = "2.0.0"
+description = "Interactive 3D/4D Mandelbrot Set Explorer with Flask Web Interface"
+requires-python = ">=3.12"
+dependencies = [
+    "flask>=3.0.0",
+    "numpy>=1.26.0",
+    "matplotlib>=3.8.0",
+    "pillow>=10.0.0",
+    "numba>=0.58.0",
+]
+
+[project.scripts]
+mandelbrot-explorer = "app:main"
