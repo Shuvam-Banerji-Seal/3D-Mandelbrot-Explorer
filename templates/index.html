@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D/4D Mandelbrot Explorer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌌 3D/4D Mandelbrot Set Explorer</h1>
+            <p class="subtitle">Interactive Fractal Visualization</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <h2>⚙️ Visualization Controls</h2>
+                
+                <div class="control-group">
+                    <label for="renderType">Render Type:</label>
+                    <select id="renderType">
+                        <option value="3d" selected>3D Mandelbrot (Complex)</option>
+                        <option value="4d">4D Mandelbrot (Quaternion)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="width">Resolution: <span id="resDisplay">400x400</span></label>
+                    <input type="range" id="width" min="200" max="800" value="400" step="50">
+                </div>
+
+                <div class="control-group">
+                    <label for="maxIterations">Max Iterations: <span id="iterDisplay">100</span></label>
+                    <input type="range" id="maxIterations" min="20" max="300" value="100" step="10">
+                </div>
+
+                <div class="control-group">
+                    <label for="zoom">Zoom Level: <span id="zoomDisplay">1.0x</span></label>
+                    <input type="range" id="zoom" min="0.5" max="10" value="1.0" step="0.5">
+                </div>
+
+                <div class="control-group">
+                    <label for="centerX">Center X: <span id="centerXDisplay">0.0</span></label>
+                    <input type="range" id="centerX" min="-2" max="2" value="0" step="0.1">
+                </div>
+
+                <div class="control-group">
+                    <label for="centerY">Center Y: <span id="centerYDisplay">0.0</span></label>
+                    <input type="range" id="centerY" min="-2" max="2" value="0" step="0.1">
+                </div>
+
+                <div class="control-group">
+                    <label for="rotation">Rotation: <span id="rotationDisplay">45°</span></label>
+                    <input type="range" id="rotation" min="0" max="360" value="45" step="5">
+                </div>
+
+                <div class="control-group">
+                    <label for="elevation">Elevation: <span id="elevationDisplay">30°</span></label>
+                    <input type="range" id="elevation" min="0" max="90" value="30" step="5">
+                </div>
+
+                <div class="control-group">
+                    <label for="colormap">Color Scheme:</label>
+                    <select id="colormap">
+                        <option value="viridis" selected>Viridis (Blue-Yellow)</option>
+                        <option value="plasma">Plasma (Purple-Yellow)</option>
+                        <option value="inferno">Inferno (Black-Yellow)</option>
+                        <option value="magma">Magma (Black-White)</option>
+                        <option value="cool">Cool (Cyan-Magenta)</option>
+                        <option value="hot">Hot (Black-Red-Yellow)</option>
+                        <option value="twilight">Twilight (Purple-Blue)</option>
+                        <option value="turbo">Turbo (Rainbow)</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button id="renderBtn" class="btn btn-primary">🎨 Render</button>
+                    <button id="animateBtn" class="btn btn-secondary">🎬 Animate</button>
+                    <button id="resetBtn" class="btn btn-tertiary">↺ Reset</button>
+                </div>
+
+                <div id="status" class="status hidden">
+                    <div class="spinner"></div>
+                    <span id="statusText">Rendering...</span>
+                </div>
+            </div>
+
+            <!-- Display Area -->
+            <div class="display-panel">
+                <div class="display-header">
+                    <h2>🖼️ Visualization</h2>
+                    <button id="saveBtn" class="btn btn-small" disabled>💾 Save Image</button>
+                </div>
+                
+                <div id="renderDisplay" class="render-display">
+                    <div class="placeholder">
+                        <div class="placeholder-icon">🌀</div>
+                        <p>Configure parameters and click "Render" to generate visualization</p>
+                        <p class="hint">Try exploring different zoom levels and coordinates!</p>
+                    </div>
+                </div>
+
+                <div id="metadata" class="metadata hidden">
+                    <h3>📊 Render Information</h3>
+                    <div id="metadataContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="info-section">
+                <h3>ℹ️ About the Mandelbrot Set</h3>
+                <p><strong>3D Mode:</strong> Traditional Mandelbrot set using complex numbers (z = z² + c)</p>
+                <p><strong>4D Mode:</strong> Quaternion Mandelbrot set, a 4-dimensional extension</p>
+                <p class="note">Higher iterations reveal more detail but take longer to compute.</p>
+            </div>
+            
+            <div class="credits">
+                <p>Enhanced 3D/4D Mandelbrot Explorer v2.0</p>
+                <p>Powered by Flask, NumPy, and Matplotlib</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
