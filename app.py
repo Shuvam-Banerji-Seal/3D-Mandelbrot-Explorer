@@ -3,10 +3,11 @@
 A modern web interface for exploring the Mandelbrot set in 3D and 4D
 """
 
+import matplotlib
+matplotlib.use('Agg')  # Use non-GUI backend before other matplotlib imports
+
 from flask import Flask, render_template, request, jsonify, send_file
 import numpy as np
-import matplotlib
-matplotlib.use('Agg')  # Use non-GUI backend
 import matplotlib.pyplot as plt
 from matplotlib import cm
 from mpl_toolkits.mplot3d import Axes3D

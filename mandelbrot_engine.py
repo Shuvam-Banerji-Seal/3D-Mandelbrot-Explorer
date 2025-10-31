@@ -54,6 +54,8 @@ def compute_mandelbrot_3d(width=400, height=400, max_iter=100, zoom=1.0, center_
         M[mask] = i
     
     # Smooth the iteration count for better visualization
+    # This applies a continuous coloring technique using logarithmic smoothing
+    # to eliminate banding artifacts in the fractal boundary visualization
     M = M + 1 - np.log(np.log(np.abs(Z) + 1)) / np.log(2)
     M = np.nan_to_num(M, nan=0.0, posinf=max_iter, neginf=0.0)
     

@@ -284,10 +284,15 @@ function handleReset() {
 function handleSave() {
     if (!currentImageData) return;
     
+    // Create a timestamp for the filename
+    const now = new Date();
+    const timestamp = now.toISOString().replace(/[:.]/g, '-').slice(0, -5);
+    const filename = `mandelbrot_${renderType.value}_${timestamp}.png`;
+    
     // Create a temporary link and trigger download
     const link = document.createElement('a');
     link.href = currentImageData;
-    link.download = `mandelbrot_${renderType.value}_${Date.now()}.png`;
+    link.download = filename;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

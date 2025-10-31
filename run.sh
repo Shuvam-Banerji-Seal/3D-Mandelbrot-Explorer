@@ -20,9 +20,9 @@ NC='\033[0m' # No Color
 # Check if UV is installed
 if ! command -v uv &> /dev/null; then
     echo -e "${RED}Error: UV is not installed!${NC}"
-    echo "Installing UV..."
-    pip3 install uv
-    echo -e "${GREEN}UV installed successfully!${NC}"
+    echo "Please install UV from: https://github.com/astral-sh/uv"
+    echo "Or install via pip: pip3 install uv"
+    exit 1
 fi
 
 # Parse command line arguments
